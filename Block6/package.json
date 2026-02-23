@@ -1,0 +1,15 @@
+{
+  "name": "block6-bookshop-swagger",
+  "version": "1.0.0",
+  "description": "Block6 Bibliothek mit OpenAPI und Swagger UI",
+  "main": "BookShop.js",
+  "scripts": {
+    "start": "node BookShop.js",
+    "swagger": "node swagger.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "swagger-autogen": "^2.23.7",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

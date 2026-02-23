@@ -1,0 +1,505 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "BookShop API",
+    "description": "Einfache Bibliothek-API mit Book und Lend Endpunkten",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Book",
+      "description": "Book Endpunkte"
+    },
+    {
+      "name": "Lend",
+      "description": "Lend Endpunkte"
+    }
+  ],
+  "paths": {
+    "/books": {
+      "get": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Gibt alle Buecher zurueck.",
+        "responses": {
+          "200": {
+            "description": "Liste aller Buecher."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Legt ein neues Buch an.",
+        "responses": {
+          "201": {
+            "description": "Buch angelegt."
+          },
+          "400": {
+            "description": "isbn fehlt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Buch existiert bereits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/books/{isbn}": {
+      "get": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Gibt ein Buch ueber die ISBN zurueck.",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISBN des Buches"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buch gefunden."
+          },
+          "404": {
+            "description": "Buch nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Ersetzt ein Buch komplett.",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISBN des Buches"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buch aktualisiert."
+          },
+          "404": {
+            "description": "Buch nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Aktualisiert ein Buch teilweise.",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISBN des Buches"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buch aktualisiert."
+          },
+          "404": {
+            "description": "Buch nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Book"
+        ],
+        "description": "Loescht ein Buch.",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISBN des Buches"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Buch geloescht."
+          },
+          "404": {
+            "description": "Buch nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lends": {
+      "get": {
+        "tags": [
+          "Lend"
+        ],
+        "description": "Gibt alle Ausleihen zurueck.",
+        "responses": {
+          "200": {
+            "description": "Liste aller Ausleihen."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Lend"
+        ],
+        "description": "Erstellt eine neue Ausleihe.",
+        "responses": {
+          "201": {
+            "description": "Ausleihe erstellt."
+          },
+          "422": {
+            "description": "Validierungsfehler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LendInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lends/{id}": {
+      "get": {
+        "tags": [
+          "Lend"
+        ],
+        "description": "Gibt eine Ausleihe ueber ihre ID zurueck.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID der Ausleihe"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ausleihe gefunden."
+          },
+          "404": {
+            "description": "Ausleihe nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lend"
+        ],
+        "description": "Markiert eine Ausleihe als zurueckgegeben.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID der Ausleihe"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ausleihe zurueckgegeben."
+          },
+          "404": {
+            "description": "Ausleihe nicht gefunden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ausleihe wurde bereits zurueckgegeben.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Book": {
+        "type": "object",
+        "properties": {
+          "isbn": {
+            "type": "string",
+            "example": "9780132350884"
+          },
+          "title": {
+            "type": "string",
+            "example": "Clean Code"
+          },
+          "author": {
+            "type": "string",
+            "example": "Robert C. Martin"
+          },
+          "year": {
+            "type": "number",
+            "example": 2008
+          }
+        },
+        "xml": {
+          "name": "Book"
+        }
+      },
+      "BookInput": {
+        "type": "object",
+        "properties": {
+          "isbn": {
+            "type": "string",
+            "example": "9780132350884"
+          },
+          "title": {
+            "type": "string",
+            "example": "Clean Code"
+          },
+          "author": {
+            "type": "string",
+            "example": "Robert C. Martin"
+          },
+          "year": {
+            "type": "number",
+            "example": 2008
+          }
+        },
+        "xml": {
+          "name": "BookInput"
+        }
+      },
+      "Lend": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "1"
+          },
+          "customerId": {
+            "type": "string",
+            "example": "C100"
+          },
+          "isbn": {
+            "type": "string",
+            "example": "9780132350884"
+          },
+          "borrowedAt": {
+            "type": "string",
+            "example": "2026-02-18T14:00:00.000Z"
+          },
+          "returnedAt": {}
+        },
+        "xml": {
+          "name": "Lend"
+        }
+      },
+      "LendInput": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "example": "C100"
+          },
+          "isbn": {
+            "type": "string",
+            "example": "9780132350884"
+          }
+        },
+        "xml": {
+          "name": "LendInput"
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Book not found"
+          }
+        },
+        "xml": {
+          "name": "Error"
+        }
+      }
+    }
+  }
+}
